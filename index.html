@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>得点板 + タイマー</title>
+
+<style>
+body{
+    font-family:sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f2f2f2;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    text-align:center;
+    width:350px;
+}
+
+.score{
+    font-size:70px;
+    margin:10px;
+}
+
+.timer{
+    font-size:50px;
+    margin:15px;
+}
+
+button{
+    font-size:16px;
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.green{ background:#4CAF50; color:white;}
+.red{ background:#f44336; color:white;}
+.blue{ background:#2196F3; color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>得点板</h2>
+<div class="score" id="score">0</div>
+
+<div>
+<button class="green" onclick="add()">+1</button>
+<button class="red" onclick="sub()">-1</button>
+<button class="blue" onclick="resetScore()">リセット</button>
+</div>
+
+<hr>
+
+<h2>タイマー</h2>
+
+<div class="timer" id="timer">00:00</div>
+
+<div>
+<input type="number" id="setTime" placeholder="秒数入力">
+</div>
+
+<div>
+<button class="green" onclick="startUp()">⏱ カウントアップ</button>
+<button class="red" onclick="startDown()">⏳ カウントダウン</button>
+<button class="blue" onclick="stopTimer()">⏹ 停止</button>
+<button onclick="resetTimer()">🔁 リセット</button>
+</div>
+
+</div>
+
+<script>
+
+/* ===== 得点 ===== */
+let score = 0;
+function updateScore(){
+    document.getElementById("score").innerText = score;
+}
+function add(){ score++; updateScore(); }
+function sub(){ score--; updateScore(); }
+function resetScore(){ score = 0; updateScore(); }
+
+/* ===== タイマー ===== */
+let timerInterval = null;
+let time = 0;
+
+function formatTime(sec){
+    let m = Math.floor(sec/60);
+    let s = sec % 60;
+    return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function updateTimer(){
+    document.getElementById("timer").innerText = formatTime(time);
+}
+
+function startUp(){
+    stopTimer();
+    timerInterval = setInterval(()=>{
+        time++;
+        updateTimer();
+    },1000);
+}
+
+function startDown(){
+    stopTimer();
+    let input = document.getElementById("setTime").value;
+    if(input==="") return;
+
+    time = parseInt(input);
+    updateTimer();
+
+    timerInterval = setInterval(()=>{
+        if(time <= 0){
+            stopTimer();
+            return;
+        }
+        time--;
+        updateTimer();
+    },1000);
+}
+
+function stopTimer(){
+    if(timerInterval){
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+function resetTimer(){
+    stopTimer();
+    time = 0;
+    updateTimer();
+}
+
+updateTimer();
+
+</script>
+
+</body>
+</html>
