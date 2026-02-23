@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>得点板 + タイマー</title>
+<title>2チーム得点板 + タイマー</title>
 
 <style>
 body{
@@ -20,11 +20,20 @@ body{
     border-radius:15px;
     box-shadow:0 0 15px rgba(0,0,0,0.1);
     text-align:center;
-    width:350px;
+    width:400px;
+}
+
+.flex{
+    display:flex;
+    justify-content:space-around;
+}
+
+.team{
+    width:45%;
 }
 
 .score{
-    font-size:70px;
+    font-size:60px;
     margin:10px;
 }
 
@@ -34,17 +43,17 @@ body{
 }
 
 button{
-    font-size:16px;
-    padding:8px 15px;
-    margin:5px;
+    font-size:15px;
+    padding:8px 12px;
+    margin:3px;
     border:none;
     border-radius:8px;
     cursor:pointer;
 }
 
-.green{ background:#4CAF50; color:white;}
 .red{ background:#f44336; color:white;}
 .blue{ background:#2196F3; color:white;}
+.green{ background:#4CAF50; color:white;}
 </style>
 </head>
 
@@ -52,30 +61,42 @@ button{
 
 <div class="container">
 
-<h2>得点板</h2>
-<div class="score" id="score">0</div>
+<h2>2チーム得点板</h2>
 
-<div>
-<button class="green" onclick="add()">+1</button>
-<button class="red" onclick="sub()">-1</button>
-<button class="blue" onclick="resetScore()">リセット</button>
+<div class="flex">
+
+<!-- チームA -->
+<div class="team">
+<h3>チームA</h3>
+<div class="score" id="scoreA">0</div>
+<button class="green" onclick="addA()">+1</button>
+<button class="red" onclick="subA()">-1</button>
 </div>
+
+<!-- チームB -->
+<div class="team">
+<h3>チームB</h3>
+<div class="score" id="scoreB">0</div>
+<button class="green" onclick="addB()">+1</button>
+<button class="red" onclick="subB()">-1</button>
+</div>
+
+</div>
+
+<button onclick="resetScore()" style="margin-top:10px">リセット</button>
 
 <hr>
 
 <h2>タイマー</h2>
-
 <div class="timer" id="timer">00:00</div>
 
-<div>
 <input type="number" id="setTime" placeholder="秒数入力">
-</div>
 
 <div>
 <button class="green" onclick="startUp()">⏱ カウントアップ</button>
 <button class="red" onclick="startDown()">⏳ カウントダウン</button>
-<button class="blue" onclick="stopTimer()">⏹ 停止</button>
-<button onclick="resetTimer()">🔁 リセット</button>
+<button onclick="stopTimer()">⏹ 停止</button>
+<button class="blue" onclick="resetTimer()">🔁 リセット</button>
 </div>
 
 </div>
@@ -83,13 +104,24 @@ button{
 <script>
 
 /* ===== 得点 ===== */
-let score = 0;
+let scoreA = 0;
+let scoreB = 0;
+
 function updateScore(){
-    document.getElementById("score").innerText = score;
+    document.getElementById("scoreA").innerText = scoreA;
+    document.getElementById("scoreB").innerText = scoreB;
 }
-function add(){ score++; updateScore(); }
-function sub(){ score--; updateScore(); }
-function resetScore(){ score = 0; updateScore(); }
+
+function addA(){ scoreA++; updateScore(); }
+function subA(){ scoreA--; updateScore(); }
+function addB(){ scoreB++; updateScore(); }
+function subB(){ scoreB--; updateScore(); }
+
+function resetScore(){
+    scoreA = 0;
+    scoreB = 0;
+    updateScore();
+}
 
 /* ===== タイマー ===== */
 let timerInterval = null;
@@ -115,6 +147,7 @@ function startUp(){
 
 function startDown(){
     stopTimer();
+
     let input = document.getElementById("setTime").value;
     if(input==="") return;
 
